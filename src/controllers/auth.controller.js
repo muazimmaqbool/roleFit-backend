@@ -160,5 +160,10 @@ async function logoutUserController(req,res){
     })
 }
 
+
+/**
+ * @name geMe
+ */
+
 //used inside auth.routes.js file
 module.exports={registerUserController,loginUserController,logoutUserController}

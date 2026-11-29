@@ -13,13 +13,31 @@ const generateToken=(payLoad)=>{
   //return jwt.sign({userData},process.env.JWT_SECRET_KEY,{expiresIn:30000})
 }
 
-//creating middleware
-//this middleware is used to check whether the user is loggedin or not
-//(via jwt tokwn) which we returned during login and it gets saved in cookies
-//so we will check whether it's inside cookies or not
-const jwtAuthVerify=async(req,res,next)=>{
+//this middleware is used to get which user is currently logged in
+//initially was used with '/get-me' route inside 'auth.routes.js' file
 
+const jwt = require("jsonwebtoken");
+
+function authUser(req, res, next) {
+  const token = req.cookies.token || req.headers.authorization?.split(" ")[1];
+
+  if (!token) {
+    return res.status(401).json({
+      message: "Token not provided.",
+    });
+  }
+
+  //token is present, verifying the token
+  try {
+    const decoded = jwt.verify(token, process.env.JWT_SECRET_KEY);r
+    req.user=decoded;
+    next()
+  } catch (err) {
+    return res.status(401).json({
+      message: "Invalid token.",
+    });
+  }
 }
 
 
-module.exports={generateToken,jwtAuthVerify}
+module.exports={generateToken,authUser}
