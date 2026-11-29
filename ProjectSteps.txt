@@ -60,4 +60,9 @@
 21-> added "/get-me" route inside 'auth.routes.js' file
         [will be used to get the current logged in user]
 
-22-> added 'authUser
+22-> added 'authUser' middleware inside 'jwt.middleware.js' file
+        [this middlware is used to verify the token and to check which user is currently logged in
+        ->initially this middlware was used inside '/get-me' route inside 'auth.routes.js' file
+        ]
+
+23-> 
