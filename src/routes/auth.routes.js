@@ -7,7 +7,6 @@ const {authUser}=require("../middlewares/jwt.middleware")
 
 const authRouter=express.Router();
 
-//learn about js comment string
 /**
  * @route POST : /api/auth/register
  * @description Register a new user
