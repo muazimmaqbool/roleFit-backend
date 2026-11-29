@@ -1,6 +1,7 @@
 //this middleware is used for generating jwt tokens and verifying jwt tokens
 
 const jwt=require("jsonwebtoken");
+const tokenBlackListModel=require("../models/tokenBlackList.model")
 
 //generate JWT token:
 //token needs payload i.e userData that's why it takes parameter as user data or anyname
@@ -16,13 +17,24 @@ const generateToken=(payLoad)=>{
 //this middleware is used to get which user is currently logged in
 //initially was used with '/get-me' route inside 'auth.routes.js' file
 
-function authUser(req, res, next) {
+async function authUser(req, res, next) {
   const token = req.cookies.token || req.headers.authorization?.split(" ")[1];
 
   if (!token) {
     return res.status(401).json({
       message: "Token not provided.",
     });
+  } 
+
+  //checking is the provided token blacklisted because if the token is blacklisted then it's not valid
+  //as token gets blacklisted when user logs out
+  const isBlackListed=await tokenBlackListModel.findOne({
+    token:token
+  });
+  if(isBlackListed){
+    return res.status(401).json({
+      message:"Unauthorized access, token is invalid"
+    })
   }
 
   //token is present, verifying the token
