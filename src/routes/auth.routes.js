@@ -34,7 +34,7 @@ authRouter.post("/logout",authController.logoutUserController)
  * @description get the current logged in user details
  * @access private
  */
-authRouter.get("/get-me",authUser,authController)
+authRouter.get("/get-me",authUser,authController.getMeController)
 
 //used inside app.js
 module.exports=authRouter

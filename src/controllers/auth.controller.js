@@ -162,8 +162,24 @@ async function logoutUserController(req,res){
 
 
 /**
- * @name geMe
+ * @name getMeController
+ * @description get the current logged in user details
+ * @access private
  */
+async function getMeController(req,res){
+    //req.user.id is comming throw 'authUser' middleware
+    console.log("req.user.id : ",req.user.id)
+    const user=await userModel.findById(req.user.id)
+    
+    res.status(200).json({
+        message:"user details found:",
+        user:{
+            id:user._id,
+            username:user.username,
+            email:user.email
+        }
+    })
+}
 
 //used inside auth.routes.js file
-module.exports={registerUserController,loginUserController,logoutUserController}
+module.exports={registerUserController,loginUserController,logoutUserController,getMeController}
