@@ -27,8 +27,18 @@ function authUser(req, res, next) {
 
   //token is present, verifying the token
   try {
-    const decoded = jwt.verify(token, process.env.JWT_SECRET_KEY);r
+    const decoded = jwt.verify(token, process.env.JWT_SECRET_KEY);
+    // console.log("decoded:",decoded)
     req.user=decoded;
+
+    /** decoded data is like this
+     * decoded: {
+        userId: '6...............1c1',
+        iat: 1795933429,
+        exp: 1796192629
+      }
+     */
+
     next()
   } catch (err) {
     return res.status(401).json({

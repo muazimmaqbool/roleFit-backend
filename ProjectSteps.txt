@@ -65,4 +65,4 @@
         ->initially this middlware was used inside '/get-me' route inside 'auth.routes.js' file
         ]
 
-23-> 
+23-> added 'getMeController' inside 'auth.controller.js' file

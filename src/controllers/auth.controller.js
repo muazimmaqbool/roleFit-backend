@@ -168,8 +168,8 @@ async function logoutUserController(req,res){
  */
 async function getMeController(req,res){
     //req.user.id is comming throw 'authUser' middleware
-    console.log("req.user.id : ",req.user.id)
-    const user=await userModel.findById(req.user.id)
+    // console.log("req.user.userId : ",req.user.userId)
+    const user=await userModel.findById(req.user.userId)
     
     res.status(200).json({
         message:"user details found:",
