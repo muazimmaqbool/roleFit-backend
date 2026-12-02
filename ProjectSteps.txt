@@ -67,3 +67,6 @@
         ]
 
 23-> added 'getMeController' inside 'auth.controller.js' file
+
+24-> installed package cors using: npm i cors
+        [ used inside app.js file]

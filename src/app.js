@@ -3,6 +3,7 @@
 
 const express=require("express");
 const cookieParser=require("cookie-parser")
+const cors=require("cors")
 
 //this app constant will have access to all express methods
 const app=express(); //creating server
@@ -13,6 +14,11 @@ app.use(express.json())
 
 app.use(cookieParser()) 
 // middleware used to save token in cookies check auth.controller.js file
+
+app.use(cors({
+    origin:"http://localhost:5173",
+    credentials:true, // to get data from cookies
+}))
 
 /** importing Routes */
 const authRouter=require("./routes/auth.routes")
