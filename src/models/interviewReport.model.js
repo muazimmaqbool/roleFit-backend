@@ -20,6 +20,23 @@ const technicalQuestionSchema = new mongoose.Schema(
   { _id: false },
 );
 
+const behavioralQuestionSchema = new mongoose.Schema({
+    question: {
+        type: String,
+        required: [ true, "Technical question is required" ]
+    },
+    intention: {
+        type: String,
+        required: [ true, "Intention is required" ]
+    },
+    answer: {
+        type: String,
+        required: [ true, "Answer is required" ]
+    }
+}, {
+    _id: false
+})
+
 const interviewReportSchema = new mongoose.Schema(
   {
     jobDescription: {
@@ -46,7 +63,7 @@ const interviewReportSchema = new mongoose.Schema(
       required: [true, "Job title is required"],
     },
     technicalQuestions: [technicalQuestionSchema],
-    // behavioralQuestions: [ behavioralQuestionSchema ],
+    behavioralQuestions: [ behavioralQuestionSchema ],
     // skillGaps: [ skillGapSchema ],
     // preparationPlan: [ preparationPlanSchema ],
   },
