@@ -2,6 +2,24 @@
 
 const mongoose = require("mongoose");
 
+const technicalQuestionSchema = new mongoose.Schema(
+  {
+    question: {
+      type: String,
+      required: [true, "Technical questions are required"],
+    },
+    intention: {
+      type: String,
+      required: [true, "Intention is required"],
+    },
+    answer: {
+      type: String,
+      required: [true, "Answer is required"],
+    },
+  },
+  { _id: false },
+);
+
 const interviewReportSchema = new mongoose.Schema(
   {
     jobDescription: {
@@ -27,8 +45,15 @@ const interviewReportSchema = new mongoose.Schema(
       type: String,
       required: [true, "Job title is required"],
     },
+    technicalQuestions: [technicalQuestionSchema],
+    // behavioralQuestions: [ behavioralQuestionSchema ],
+    // skillGaps: [ skillGapSchema ],
+    // preparationPlan: [ preparationPlanSchema ],
   },
   { timestamps: true },
 );
-const interviewReportModel=mongoose.model('interviewReport',interviewReportSchema);
-module.exports=interviewReportModel;
+const interviewReportModel = mongoose.model(
+  "interviewReport",
+  interviewReportSchema,
+);
+module.exports = interviewReportModel;
