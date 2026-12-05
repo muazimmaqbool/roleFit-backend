@@ -70,3 +70,24 @@
 
 24-> installed package cors using: npm i cors
         [ used inside app.js file]
+
+//Working on AI features:
+[
+ -> The user can give us three things: 1)self description, 2)Resume (pdf), 3)job description
+ -> the server will take these three things via api
+ -> the pdf which user gives will be extracted that's it's text is extracted 
+ -> the server will give the provided information from user to the api
+ -> and based on the provided information AI will give us a report which includes:
+        1)Techinal Questions
+        2)Behavioral Questions
+        3)Skills gaps
+        4)Preparation plan
+
+    we will ask ai to generate this report in json format i.e structured output
+
+ -> then finally we will provide an report to the user in well structured way
+
+ -> and user will be able to see this report again and again so we will be saving this report in database
+
+ Note: we will be using gemini AI
+]
