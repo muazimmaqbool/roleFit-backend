@@ -43,6 +43,7 @@ const skillGapSchema = new mongoose.Schema({
         type: String,
         required: [ true, "Skill is required" ]
     },
+    //how much necessity you need to learn this skills
     severity: {
         type: String,
         enum: [ "low", "medium", "high" ],
@@ -69,6 +70,39 @@ const preparationPlanSchema = new mongoose.Schema({
 })
 
 
+/***
+ * - Job description schema
+ * - resume in text format
+ * - self descritpion
+ * - matchscore
+ * - user
+ * - title
+ * - Technical questions:[
+ *          {
+ *          question:"",
+ *           intention:"",
+ *          answer:""
+ *          },{...}, ...]
+ * - Behavioral questions:[
+ *         {
+ *          question:"",
+ *          intention:"",
+ *          answer:""
+ *          },{...}, ...]
+ * 
+ * - skills gap:[{
+ *          skill:"",
+ *          severity:{
+ *                type:String,
+ *                 enum:["low","medium","high"]
+ *              } 
+ * },{...}, ...]
+ * - reparationPlan:[{
+ *             day:Number,
+ *              focus:String,
+ *             task:[string,string,...]
+ *          },{...}, ...]
+ */
 const interviewReportSchema = new mongoose.Schema(
   {
     jobDescription: {
@@ -96,6 +130,7 @@ const interviewReportSchema = new mongoose.Schema(
     },
     technicalQuestions: [technicalQuestionSchema],
     behavioralQuestions: [ behavioralQuestionSchema ],
+    //contains skills missing in your resume
     skillGaps: [ skillGapSchema ],
     preparationPlan: [ preparationPlanSchema ],
   },
