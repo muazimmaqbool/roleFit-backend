@@ -17,6 +17,8 @@ const technicalQuestionSchema = new mongoose.Schema(
       required: [true, "Answer is required"],
     },
   },
+// the { _id: false } tells Mongoose:
+// don't automatically generate an _id field for these nested documents.
   { _id: false },
 );
 
@@ -121,6 +123,9 @@ const interviewReportSchema = new mongoose.Schema(
       max: 100,
     },
     user: {
+    // This establishes a relationship between your InterviewReport collection and your Users collection.
+    // ObjectId: Defines a field that stores a MongoDB document's unique identifier.
+    // Note: ref itself does not create a relationship or fetch data. It provides the model reference that Mongoose uses when you call populate().
       type: mongoose.Schema.Types.ObjectId,
       ref: "users",
     },
