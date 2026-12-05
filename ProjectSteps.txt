@@ -91,3 +91,6 @@
 
  Note: we will be using gemini AI
 ]
+
+25-> added file 'interviewReport.model.js' inside 'models' folder
+        [will contain schema for saving ai generated report]
