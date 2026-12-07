@@ -106,3 +106,5 @@
          >select 'javascript' language so that throughout the website you will se 'js code'
          (watch video at 3:10:00)
 ]
+
+28-> installed: npm install @google/genai
