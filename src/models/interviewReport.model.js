@@ -141,6 +141,7 @@ const interviewReportSchema = new mongoose.Schema(
   },
   { timestamps: true },
 );
+
 const interviewReportModel = mongoose.model(
   "interviewReport",
   interviewReportSchema,

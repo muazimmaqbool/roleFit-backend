@@ -94,3 +94,15 @@
 
 25-> added file 'interviewReport.model.js' inside 'models' folder
         [will contain schema for saving ai generated report]
+
+26-> added 'services' folder
+        [this folder will contain ai related code]
+
+27-> added 'ai.service.js' file inside 'services' folder
+
+[
+        setting up gemini:
+         >go to browser and search gemini docs (https://aistudio.google.com/docs?codelanguage=javascript)
+         >select 'javascript' language so that throughout the website you will se 'js code'
+         (watch video at 3:10:00)
+]
