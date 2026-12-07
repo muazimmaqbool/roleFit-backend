@@ -108,3 +108,8 @@
 ]
 
 28-> installed: npm install @google/genai
+
+29-> get API key from google ai studio
+        [api key is used inside ai.services.js]
+
+30->    
