@@ -7,8 +7,8 @@ const app=require("./src/app")
 const connectToDB=require("./config/db")
 
 //call AI function for testing purpose
-const callGeminiAI=require("./src/services/ai.service")
-callGeminiAI()
+// const callGeminiAI=require("./src/services/ai.service")
+// callGeminiAI()
 
 connectToDB()
 
