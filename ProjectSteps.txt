@@ -112,4 +112,4 @@
 29-> get API key from google ai studio
         [api key is used inside ai.services.js]
 
-30->    
+30-> added 'tempData.js' file which includes dummyData for testing    
