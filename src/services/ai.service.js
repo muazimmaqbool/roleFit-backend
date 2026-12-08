@@ -13,4 +13,13 @@ async function callGeminiAI(){
     console.log("ai response:",response.text)
 }
 
+
+
+
+
+//for testing the Ai API run this function: callGeminiAI inside server.js
+//like this inside server.js:
+// const callGeminiAI=require("./src/services/ai.service")
+// callGeminiAI()
+
 module.exports=callGeminiAI;

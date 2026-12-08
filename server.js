@@ -5,10 +5,13 @@ require("dotenv").config();
 
 const app=require("./src/app")
 const connectToDB=require("./config/db")
+
+//call AI function for testing purpose
 const callGeminiAI=require("./src/services/ai.service")
+callGeminiAI()
 
 connectToDB()
-callGeminiAI()
+
 
 const PORT=3000; // or use 5000
 
