@@ -136,7 +136,7 @@ CGPA: 8.4/10
 
 I am a passionate and self-motivated software developer who enjoys building scalable applications and solving real-world engineering problems. I consider myself a continuous learner who believes in writing clean, maintainable, and reusable code. I enjoy working in collaborative environments, taking ownership of assigned responsibilities, and exploring new technologies. My strengths include problem-solving, adaptability, analytical thinking, and effective communication. I am looking for opportunities where I can contribute to meaningful products, work on challenging technical problems, and grow as a software engineer.`
 
-const selDescription=`I am a Full Stack Developer with approximately four years of professional experience in building and maintaining web applications. My primary expertise lies in frontend development using React.js, Next.js, JavaScript, and TypeScript, but I also have solid experience developing backend services using Node.js, Express.js, and MongoDB.
+const selfDescription=`I am a Full Stack Developer with approximately four years of professional experience in building and maintaining web applications. My primary expertise lies in frontend development using React.js, Next.js, JavaScript, and TypeScript, but I also have solid experience developing backend services using Node.js, Express.js, and MongoDB.
 
 In my current role, I work on scalable applications, develop reusable components, integrate APIs, and optimize application performance. I have experience designing frontend architecture, implementing authentication systems, managing application state, and working with databases.
 
@@ -232,3 +232,5 @@ The candidate will work closely with product managers, UI/UX designers, and othe
 - Opportunities to work on scalable products.
 - Professional development and learning opportunities.
 - Collaborative engineering culture.`
+
+module.exports={resume,selfDescription,jobDescription}
