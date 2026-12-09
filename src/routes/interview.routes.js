@@ -2,6 +2,7 @@
 
 const express=require("express");
 const {authUser}=require("../middlewares/jwt.middleware")
+const interviewController=require("../controllers/interview.controller")
 
 const interviewRouter = express.Router()
 
@@ -10,7 +11,7 @@ const interviewRouter = express.Router()
  * @description generate new interview report on the basis of user self description,resume pdf and job description.
  * @access private
  */
-interviewRouter.post("/",authUser)
+interviewRouter.post("/",authUser,interviewController.generateInterviewReportController)
 
 
 //used inside app.js

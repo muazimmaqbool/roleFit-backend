@@ -16,7 +16,6 @@ const generateToken=(payLoad)=>{
 
 //this middleware is used to get which user is currently logged in
 //initially was used with '/get-me' route inside 'auth.routes.js' file
-
 async function authUser(req, res, next) {
   const token = req.cookies.token || req.headers.authorization?.split(" ")[1];
 

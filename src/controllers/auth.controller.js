@@ -5,7 +5,7 @@ const tokenBlackListModel=require("../models/tokenBlackList.model")
 /**
  * @name registerUserController
  * @description expects username, email and password in request body
- * @access Public
+ * @access public
  */
 async function registerUserController(req,res){
     // console.log("req.body:",req.body)
