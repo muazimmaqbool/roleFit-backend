@@ -117,4 +117,5 @@
 31-> Read about 'structured output' of the callGeminiAI
         [link: https://aistudio.google.com/docs/structured-output?utm_source=google&utm_medium=cpc&utm_campaign=Cloud-SS-DR-AIS-FY26-global-gsem-1713578&utm_content=text-ad&utm_term=KW_gemini%20api&gad_source=1&gad_campaignid=23417416052&gbraid=0AAAAACn9t66MZTgttiMYLI1abSSr1_BHn&gclid=CjwKCAiA8t7YBhB2EiwAzCSaBLG7zoKrspjoE5U8L8yTGVXYoaojpHBBc1hUq13jz0IxnbfzPEZh6xoCxV8QAvD_BwE]
 
-32->
+32-> install 'zod' package: npm i zod
+        [check usecases of ZOD package]
