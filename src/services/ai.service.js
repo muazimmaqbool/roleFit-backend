@@ -1,4 +1,6 @@
 const { GoogleGenAI }=require("@google/genai")
+const {z}=require("zod");
+const {zodToHJsonSchema}=require("zod-to-json-schema")
 
 //creating instance of genAI
 const ai=new GoogleGenAI({

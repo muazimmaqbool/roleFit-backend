@@ -119,3 +119,5 @@
 
 32-> install 'zod' package: npm i zod
         [check usecases of ZOD package]
+
+33-> installed 'zod-to-json-schema' package: npm i zod-to-json-schema
