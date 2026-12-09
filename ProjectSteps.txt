@@ -121,3 +121,7 @@
         [check usecases of ZOD package]
 
 33-> installed 'zod-to-json-schema' package: npm i zod-to-json-schema
+
+34-> added 'interview.routes.js' inside routes folder
+
+35->

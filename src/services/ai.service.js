@@ -60,7 +60,7 @@ async function generateInterviewReport({resume,selfDescription,jobDescription}){
         config:{
             responseMimeType:"application/json", //means ai will generate reponse in json format
             //the json format will be based on interviewReportSchema
-            responseSchema:z.toJSONSchema(interviewReportSchema)
+            responseSchema:z.toJSONSchema(interviewReportSchema),
         }
     })
     // console.log("ai response:",response.text);
