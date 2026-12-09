@@ -8,11 +8,9 @@ const generateInterviewReport=require("../../src/services/ai.service")
  * @access private
  */
 async function generateInterviewReportController(req,res){
-    const resumeFile=req.file;
 
     //getting resume content using 'pdf-parse' package
-    const resumeContent=pdfParse(req.file.buffer)
-
+    const resumeContent = await (new pdfParse.PDFParse(Uint8Array.from(req.file.buffer))).getText()
     const{selfDescription,jobDescription}=req.body;
 
     const interviewReportByAi=await generateInterviewReport({
@@ -23,7 +21,7 @@ async function generateInterviewReportController(req,res){
 
      const interviewReport = await interviewReportModel.create({
         user: req.user.userId, //by authUser middleware
-        resume: resumeContent.text,
+        resume: resumeContent,
         selfDescription,
         jobDescription,
         ...interviewReportByAi
