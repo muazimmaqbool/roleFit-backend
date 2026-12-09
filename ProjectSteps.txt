@@ -133,4 +133,7 @@
 
 37-> installed package for reading pdf content/data inside pdf: npm i pdf-parse
 
-38-> setup multer inside middlewares folder called: file.middleware.js
+38-> added 'file.middleware.js' inside 'middlewares' folder
+        [this middleware is setup for multer for handling pdf's]
+
+39-> 

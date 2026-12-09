@@ -1,4 +1,6 @@
 const interviewReportModel=require("../models/interviewReport.model")
+const pdfParse=require("pdf-parse")
+const generateInterviewReport=require("../../src/services/ai.service")
 
 /**
  * @name generateInterviewReportController
@@ -6,6 +8,31 @@ const interviewReportModel=require("../models/interviewReport.model")
  * @access private
  */
 async function generateInterviewReportController(req,res){
-    
+    const resumeFile=req.file;
+
+    //getting resume content using 'pdf-parse' package
+    const resumeContent=pdfParse(req.file.buffer)
+
+    const{selfDescription,jobDescription}=req.body;
+
+    const interviewReportByAi=await generateInterviewReport({
+        resume:resumeContent,
+        selfDescription,
+        jobDescription,
+    })
+
+     const interviewReport = await interviewReportModel.create({
+        user: req.user.userId, //by authUser middleware
+        resume: resumeContent.text,
+        selfDescription,
+        jobDescription,
+        ...interviewReportByAi
+    })
+
+    res.status(201).json({
+        message: "Interview report generated successfully.",
+        interviewReport
+    })
+
 }
 module.exports={generateInterviewReportController}

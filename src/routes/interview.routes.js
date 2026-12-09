@@ -3,6 +3,7 @@
 const express=require("express");
 const {authUser}=require("../middlewares/jwt.middleware")
 const interviewController=require("../controllers/interview.controller")
+const upload=require("../middlewares/file.middleware")
 
 const interviewRouter = express.Router()
 
@@ -11,8 +12,8 @@ const interviewRouter = express.Router()
  * @description generate new interview report on the basis of user self description,resume pdf and job description.
  * @access private
  */
-interviewRouter.post("/",authUser,interviewController.generateInterviewReportController)
-
+interviewRouter.post("/",authUser,upload.single("resme"),interviewController.generateInterviewReportController)
+//upload.single("resme"): means file will come by the name of resume
 
 //used inside app.js
 module.exports=interviewRouter
