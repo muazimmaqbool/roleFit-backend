@@ -9,6 +9,11 @@ const connectToDB=require("./config/db")
 //call AI function for testing purpose
 // const callGeminiAI=require("./src/services/ai.service")
 // callGeminiAI()
+//testing with prompt and data
+const {resume,selfDescription,jobDescription}=require("./src/services/tempData")
+const generateInterviewReport =require("./src/services/ai.service")
+generateInterviewReport({resume,selfDescription,jobDescription})
+
 
 connectToDB()
 

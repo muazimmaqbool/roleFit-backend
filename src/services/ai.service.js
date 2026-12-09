@@ -1,6 +1,6 @@
 const { GoogleGenAI }=require("@google/genai")
 const {z}=require("zod");
-const {zodToHJsonSchema}=require("zod-to-json-schema")
+const {zodToJsonSchema}=require("zod-to-json-schema")
 
 //creating instance of genAI
 const ai=new GoogleGenAI({
@@ -21,7 +21,7 @@ const ai=new GoogleGenAI({
 // const callGeminiAI=require("./src/services/ai.service")
 // callGeminiAI()
 
-//determining 'schema' to ask 'ai' what type of response we want
+//determining 'schema' to ask 'ai' what type of response/output we want
 const interviewReportSchema = z.object({
     matchScore: z.number().describe("A score between 0 and 100 indicating how well the candidate's profile matches the job describe"),
     technicalQuestions: z.array(z.object({
@@ -47,7 +47,32 @@ const interviewReportSchema = z.object({
 })
 
 async function generateInterviewReport({resume,selfDescription,jobDescription}){
+    // console.log("resume:",resume)
+     const prompt = `Generate an interview report for a candidate with the following details:
+                        Resume: ${resume}
+                        Self Description: ${selfDescription}
+                        Job Description: ${jobDescription}
+`
 
+    const response=await ai.models.generateContent({
+        model:"gemini-3.6-flash",
+        contents:prompt,
+        config:{
+            responseMimeType:"application/json", //means ai will generate reponse in json format
+            //the json format will be based on interviewReportSchema
+            responseSchema:z.toJSONSchema(interviewReportSchema)
+        }
+    })
+    // console.log("ai response:",response.text);
+    // return JSON.parse(response.text)
+    try {
+    const parsed = JSON.parse(response.text);
+    console.log("ai response:", parsed);
+    return parsed;
+  } catch (err) {
+    console.error("Failed to parse JSON response:", response.text);
+    throw err;
+  }
 }
 
-module.exports=callGeminiAI;
+module.exports=generateInterviewReport;
