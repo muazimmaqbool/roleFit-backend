@@ -127,3 +127,8 @@
 
 35-> added 'generateInterviewReportController' inside 'controllers' folder
                 [used inside: interview.routes.js]
+
+36-> installed package for pdf/file management: npm i multer
+        [with the help of multer we will read the pdf]
+
+37-> 
