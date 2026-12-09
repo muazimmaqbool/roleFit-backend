@@ -12,7 +12,7 @@ const interviewRouter = express.Router()
  * @description generate new interview report on the basis of user self description,resume pdf and job description.
  * @access private
  */
-interviewRouter.post("/",authUser,upload.single("resme"),interviewController.generateInterviewReportController)
+interviewRouter.post("/",authUser,upload.single("resume"),interviewController.generateInterviewReportController)
 //upload.single("resme"): means file will come by the name of resume
 
 //used inside app.js

@@ -10,18 +10,20 @@ const generateInterviewReport=require("../../src/services/ai.service")
 async function generateInterviewReportController(req,res){
 
     //getting resume content using 'pdf-parse' package
+    // Convert the uploaded file's Node Buffer into a Uint8Array, instantiate pdfParse.PDFParse,
+    // and asynchronously extract the text content from the resume PDF.
     const resumeContent = await (new pdfParse.PDFParse(Uint8Array.from(req.file.buffer))).getText()
     const{selfDescription,jobDescription}=req.body;
 
     const interviewReportByAi=await generateInterviewReport({
-        resume:resumeContent,
+        resume:resumeContent.text,
         selfDescription,
         jobDescription,
     })
 
      const interviewReport = await interviewReportModel.create({
         user: req.user.userId, //by authUser middleware
-        resume: resumeContent,
+        resume: resumeContent.text,
         selfDescription,
         jobDescription,
         ...interviewReportByAi
