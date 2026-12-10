@@ -20,6 +20,9 @@ app.use(cors({
     credentials:true, // to get data from cookies
 }))
 
+// Enable CORS for all routes and all origins (*)
+// app.use(cors());
+
 /** importing Routes */
 const authRouter=require("./routes/auth.routes")
 const interviewRouter=require("./routes/interview.routes")
