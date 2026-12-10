@@ -138,3 +138,8 @@
 
 39-> added 'getInterviewReportByIdController' inside 'interview.controller.js' file
         [used inside 'interview.route.js]
+
+40-> added 'getAllInterviewReportsController' inside 'interview.controller.js' file
+        [used inside 'interview.route.js]
+
+41-> 

@@ -73,6 +73,17 @@ async function getAllInterviewReportsController(req, res) {
     .select(
       "-resume -selfDescription -jobDescription -__v -technicalQuestions -behavioralQuestions -skillGaps -preparationPlan",
     );
+    /*
+    ->.select() is used to include or exclude specific fields from the documents returned by a query.
+        In Mongoose, the - prefix means exclude this field.
+            For example:
+                .select("-resume -jobDescription",...)
+            This means:
+                - Don't return resume.
+                - Don't return jobDescription.
+                  ...
+                - Return all other fields.
+    */
 
      res.status(200).json({
         message: "Interview reports fetched successfully.",
