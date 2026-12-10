@@ -148,7 +148,7 @@
         -> this package is basically used to enable browser related features in backend (server side)
         ]
 
-42-> added method 'ggeneratePdfFromHtml' inside 'ai.service.js' file
+42-> added method 'generateResumePdf' inside 'ai.service.js' file
         [used to generate resume in pdf
         >used inside: generateResumePdfController controller
         ]
