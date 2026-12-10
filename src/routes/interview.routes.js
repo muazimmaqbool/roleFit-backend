@@ -23,5 +23,12 @@ interviewRouter.post("/",authUser,upload.single("resume"),interviewController.ge
  */
 interviewRouter.get("/report/:interviewId",authUser,interviewController.getInterviewReportByIdController)
 
+/**
+ * @route GET /api/interview/
+ * @description get all interview reports of logged in user.
+ * @access private
+ */
+interviewRouter.get("/".authUser,interviewController.getAllInterviewReportsController)
+
 //used inside app.js
 module.exports=interviewRouter

@@ -45,7 +45,7 @@ async function getInterviewReportByIdController(req, res) {
   const { interviewId } = req.params;
 
   const interviewReport = await interviewReportModel.findOne({
-    _id:interviewId,
+    _id: interviewId,
     user: req.user.userId,
   });
 
@@ -60,7 +60,27 @@ async function getInterviewReportByIdController(req, res) {
     interviewReport,
   });
 }
+
+/**
+ * @name getAllInterviewReportsController
+ * @description Controller to get all interview reports of logged in user.
+ * @access private
+ */
+async function getAllInterviewReportsController(req, res) {
+  const interviewReports = await interviewReportModel
+    .find({ user: req.user.userId })
+    .sort({ createdAt: -1 })
+    .select(
+      "-resume -selfDescription -jobDescription -__v -technicalQuestions -behavioralQuestions -skillGaps -preparationPlan",
+    );
+
+     res.status(200).json({
+        message: "Interview reports fetched successfully.",
+        interviewReports
+    })
+}
 module.exports = {
   generateInterviewReportController,
   getInterviewReportByIdController,
+  getAllInterviewReportsController,
 };
