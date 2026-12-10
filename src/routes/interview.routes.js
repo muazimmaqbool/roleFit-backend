@@ -28,7 +28,7 @@ interviewRouter.get("/report/:interviewId",authUser,interviewController.getInter
  * @description get all interview reports of logged in user.
  * @access private
  */
-interviewRouter.get("/".authUser,interviewController.getAllInterviewReportsController)
+interviewRouter.get("/",authUser,interviewController.getAllInterviewReportsController   )
 
 //used inside app.js
 module.exports=interviewRouter

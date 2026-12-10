@@ -90,6 +90,7 @@ async function getAllInterviewReportsController(req, res) {
         interviewReports
     })
 }
+
 module.exports = {
   generateInterviewReportController,
   getInterviewReportByIdController,
