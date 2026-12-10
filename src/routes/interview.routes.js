@@ -15,5 +15,13 @@ const interviewRouter = express.Router()
 interviewRouter.post("/",authUser,upload.single("resume"),interviewController.generateInterviewReportController)
 //upload.single("resme"): means file will come by the name of resume
 
+
+/**
+ * @route GET /api/interview/report/:interviewId
+ * @description get interview report by interviewId.
+ * @access private
+ */
+interviewRouter.get("/report/:interviewId",authUser,interviewController.getInterviewReportByIdController)
+
 //used inside app.js
 module.exports=interviewRouter

@@ -136,4 +136,5 @@
 38-> added 'file.middleware.js' inside 'middlewares' folder
         [this middleware is setup for multer for handling pdf's]
 
-39-> 
+39-> added 'getInterviewReportByIdController' inside 'interview.controller.js' file
+        [used inside 'interview.route.js]

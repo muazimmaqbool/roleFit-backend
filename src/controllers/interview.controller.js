@@ -1,38 +1,66 @@
-const interviewReportModel=require("../models/interviewReport.model")
-const pdfParse=require("pdf-parse")
-const generateInterviewReport=require("../../src/services/ai.service")
+const interviewReportModel = require("../models/interviewReport.model");
+const pdfParse = require("pdf-parse");
+const generateInterviewReport = require("../../src/services/ai.service");
 
 /**
  * @name generateInterviewReportController
  * @description Controller to generate interview report based on user self description, resume and job description.
  * @access private
  */
-async function generateInterviewReportController(req,res){
+async function generateInterviewReportController(req, res) {
+  //getting resume content using 'pdf-parse' package
+  // Convert the uploaded file's Node Buffer into a Uint8Array, instantiate pdfParse.PDFParse,
+  // and asynchronously extract the text content from the resume PDF.
+  const resumeContent = await new pdfParse.PDFParse(
+    Uint8Array.from(req.file.buffer),
+  ).getText();
+  const { selfDescription, jobDescription } = req.body;
 
-    //getting resume content using 'pdf-parse' package
-    // Convert the uploaded file's Node Buffer into a Uint8Array, instantiate pdfParse.PDFParse,
-    // and asynchronously extract the text content from the resume PDF.
-    const resumeContent = await (new pdfParse.PDFParse(Uint8Array.from(req.file.buffer))).getText()
-    const{selfDescription,jobDescription}=req.body;
+  const interviewReportByAi = await generateInterviewReport({
+    resume: resumeContent.text,
+    selfDescription,
+    jobDescription,
+  });
 
-    const interviewReportByAi=await generateInterviewReport({
-        resume:resumeContent.text,
-        selfDescription,
-        jobDescription,
-    })
+  const interviewReport = await interviewReportModel.create({
+    user: req.user.userId, //by authUser middleware
+    resume: resumeContent.text,
+    selfDescription,
+    jobDescription,
+    ...interviewReportByAi,
+  });
 
-     const interviewReport = await interviewReportModel.create({
-        user: req.user.userId, //by authUser middleware
-        resume: resumeContent.text,
-        selfDescription,
-        jobDescription,
-        ...interviewReportByAi
-    })
-
-    res.status(201).json({
-        message: "Interview report generated successfully.",
-        interviewReport
-    })
-
+  res.status(201).json({
+    message: "Interview report generated successfully.",
+    interviewReport,
+  });
 }
-module.exports={generateInterviewReportController}
+
+/**
+ * @name getInterviewReportByIdController
+ * @description Controller to get interview report by interviewId.
+ * @access private
+ */
+async function getInterviewReportByIdController(req, res) {
+  const { interviewId } = req.params;
+
+  const interviewReport = await interviewReportModel.findOne({
+    _id:interviewId,
+    user: req.user.userId,
+  });
+
+  if (!interviewReport) {
+    return res.status(404).json({
+      message: "Interview report not found.",
+    });
+  }
+
+  res.status(200).json({
+    message: "Interview report fetched successfully.",
+    interviewReport,
+  });
+}
+module.exports = {
+  generateInterviewReportController,
+  getInterviewReportByIdController,
+};
