@@ -97,7 +97,7 @@ async function getAllInterviewReportsController(req, res) {
  * @access private
  */
 async function generateResumePdfController(req,res){
-
+    
 }
 
 module.exports = {
