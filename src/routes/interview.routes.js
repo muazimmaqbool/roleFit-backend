@@ -30,5 +30,10 @@ interviewRouter.get("/report/:interviewId",authUser,interviewController.getInter
  */
 interviewRouter.get("/",authUser,interviewController.getAllInterviewReportsController   )
 
+/**
+ * @route POST /api/interview/resume/pdf/:interviewId
+ */
+interviewRouter.post("/resume/pdf/:interviewId",authUser,interviewController.generateResumePdfController)
+
 //used inside app.js
 module.exports=interviewRouter

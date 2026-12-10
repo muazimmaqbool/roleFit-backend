@@ -91,8 +91,18 @@ async function getAllInterviewReportsController(req, res) {
     })
 }
 
+/**
+ * @name generateResumePdfController
+ * @description Controller to generate resume PDF based on user self description, resume and job description.
+ * @access private
+ */
+async function generateResumePdfController(req,res){
+
+}
+
 module.exports = {
   generateInterviewReportController,
   getInterviewReportByIdController,
   getAllInterviewReportsController,
+  generateResumePdfController
 };

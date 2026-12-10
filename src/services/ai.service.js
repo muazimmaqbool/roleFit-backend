@@ -67,7 +67,7 @@ async function generateInterviewReport({resume,selfDescription,jobDescription}){
     // return JSON.parse(response.text)
     try {
     const parsed = JSON.parse(response.text);
-    console.log("ai response:", parsed);
+    // console.log("ai response:", parsed);
     return parsed;
   } catch (err) {
     console.error("Failed to parse JSON response:", response.text);
