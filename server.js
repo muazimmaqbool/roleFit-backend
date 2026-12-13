@@ -24,6 +24,13 @@ const PORT=3000; // or use 5000
 app.get("/",(req,res)=>{
     res.send("roleFit backend server is live...")
 })
+//for testing also
+app.get("/health",(req,res)=>{
+    res.status(200).json({
+    success: true,
+    message: "Backend is running!"
+  });
+})
 
 
 app.listen(PORT,()=>{

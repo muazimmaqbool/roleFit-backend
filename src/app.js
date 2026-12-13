@@ -19,6 +19,10 @@ app.use(cors({
     origin:"http://localhost:5173",
     credentials:true, // to get data from cookies
 }))
+// origin: [
+//         "http://localhost:5173",
+//         process.env.FRONTEND_URL
+//     ],
 
 // Enable CORS for all routes and all origins (*)
 // app.use(cors());
