@@ -16,7 +16,7 @@ app.use(cookieParser())
 // middleware used to save token in cookies check auth.controller.js file
 
 app.use(cors({
-    origin:"http://localhost:5173",
+    origin:["http://localhost:5173","https://role-fit-frontend-omega.vercel.app/"],
     credentials:true, // to get data from cookies
 }))
 // origin: [
